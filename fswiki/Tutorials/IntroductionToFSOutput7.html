@@ -1,0 +1,1308 @@
+<!--
+title: Introduction to FreeSurfer Output
+description: 
+published: true
+date: 2026-08-04T15:50:05.819Z
+tags: 
+editor: code
+dateCreated: 2026-08-04T15:37:31.280Z
+-->
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="robots" content="index,nofollow">
+
+    <title>FsTutorial/OutputData_freeview - Free Surfer Wiki</title>
+    <script type="text/javascript" src="/fswiki/moin_static1911/common/js/common.js"></script>
+
+    <script type="text/javascript">
+    //
+    var search_hint = "Search";
+    //-->
+    </script>
+
+    <script type="text/javascript">
+    // // GUI edit link and i18n
+    var gui_editor_link_href = "/fswiki/FsTutorial/OutputData_freeview?action=edit&editor=gui";
+    var gui_editor_link_text = "Edit (GUI)";
+    //-->
+    </script>
+
+    <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/fswiki/moin_static1911/modern/css/common.css">
+    <link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/fswiki/moin_static1911/modern/css/screen.css">
+    <link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/fswiki/moin_static1911/modern/css/print.css">
+    <link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/fswiki/moin_static1911/modern/css/projection.css">
+
+    <!-- css only for MS IE6/IE7 browsers -->
+    <!--[if lt IE 8]>
+       <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/fswiki/moin_static1911/modern/css/msie.css">
+    <![endif]-->
+
+    <link rel="alternate" title="Free Surfer Wiki: FsTutorial/OutputData_freeview" href="/fswiki/FsTutorial/OutputData_freeview?diffs=1&amp;show_att=1&amp;action=rss_rc&amp;unique=0&amp;page=FsTutorial%2FOutputData_freeview&amp;ddiffs=1" type="application/rss+xml">
+    <link rel="alternate" type="application/wiki" title="Edit" href="/fswiki/FsTutorial/OutputData_freeview?action=edit">
+
+    <link rel="Start" href="/fswiki/FreeSurferWiki">
+    <link rel="Alternate" title="Wiki Markup" href="/fswiki/FsTutorial/OutputData_freeview?action=raw">
+    <link rel="Alternate" media="print" title="Print View" href="/fswiki/FsTutorial/OutputData_freeview?action=print">
+    <link rel="Up" href="/fswiki/FsTutorial">
+    <link rel="Appendix" title="DestrieuxAtlas.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=DestrieuxAtlas.png">
+    <link rel="Appendix" title="Good_Output_Heat.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=Good_Output_Heat.png">
+    <link rel="Appendix" title="Menu.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=Menu.png">
+    <link rel="Appendix" title="MovieSetup.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=MovieSetup.png">
+    <link rel="Appendix" title="ResetButton.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=ResetButton.png">
+    <link rel="Appendix" title="aparc_2025.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=aparc_2025.png">
+    <link rel="Appendix" title="brainanim.gif" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=brainanim.gif">
+    <link rel="Appendix" title="gif_save_2025.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=gif_save_2025.png">
+    <link rel="Appendix" title="good_output_5.3_sidebar_3.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=good_output_5.3_sidebar_3.png">
+    <link rel="Appendix" title="good_output_aparc_crop.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=good_output_aparc_crop.png">
+    <link rel="Appendix" title="good_output_nosurf.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=good_output_nosurf.jpeg">
+    <link rel="Appendix" title="good_output_nosurf.jpg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=good_output_nosurf.jpg">
+    <link rel="Appendix" title="good_output_slice128_crop_new.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=good_output_slice128_crop_new.png">
+    <link rel="Appendix" title="lh.curv.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=lh.curv.jpeg">
+    <link rel="Appendix" title="lh.pial.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=lh.pial.jpeg">
+    <link rel="Appendix" title="lh.white.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=lh.white.jpeg">
+    <link rel="Appendix" title="lh_thick.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=lh_thick.jpeg">
+    <link rel="Appendix" title="nav.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=nav.jpeg">
+    <link rel="Appendix" title="sliceoptions.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=sliceoptions.jpeg">
+    <link rel="Appendix" title="viewingoptions.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=viewingoptions.jpeg">
+    <link rel="Appendix" title="wm_2025.png" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=wm_2025.png">
+    <link rel="Appendix" title="wm_mask.jpeg" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=view&amp;target=wm_mask.jpeg">
+    <link rel="Search" href="/fswiki/FindPage">
+    <link rel="Index" href="/fswiki/TitleIndex">
+    <link rel="Glossary" href="/fswiki/WordIndex">
+    <link rel="Help" href="/fswiki/HelpOnFormatting">
+</head>
+
+<body lang="en" dir="ltr">
+
+    <div id="header">
+        <div id="logo">
+            <a href="/fswiki/FreeSurferWiki">
+                <img src="/wiki/fswiki_htdocs/common/fslogosmall.png" alt="FreeSurfer">
+            </a>
+        </div>
+
+        <form id="searchform" method="get" action="/fswiki/FsTutorial/OutputData_freeview">
+            <div>
+                <input type="hidden" name="action" value="fullsearch">
+                <input type="hidden" name="context" value="180">
+                <label for="searchinput">Search:</label>
+                <input id="searchinput" type="text" name="value" value="" size="20" onfocus="searchFocus(this)" onblur="searchBlur(this)" onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+                <input id="titlesearch" name="titlesearch" type="submit" value="Titles" alt="Search Titles">
+                <input id="fullsearch" name="fullsearch" type="submit" value="Text" alt="Search Full Text">
+            </div>
+        </form>
+        <script type="text/javascript">
+        //// Initialize search form
+        var f = document.getElementById('searchform');
+        f.getElementsByTagName('label')[0].style.display = 'none';
+        var e = document.getElementById('searchinput');
+        searchChange(e);
+        searchBlur(e);
+        //-->
+        </script>
+
+        <ul id="username">
+            <li>
+                <a class="nonexistent" href="/fswiki/LiamrSennott" id="userhome" title="LiamrSennott @ Self">LiamrSennott</a>
+            </li>
+            <li>
+                <a href="/fswiki/FsTutorial/OutputData_freeview?action=userprefs" id="userprefs" rel="nofollow">Settings</a>
+            </li>
+            <li>
+                <a href="/fswiki/FsTutorial/OutputData_freeview?action=logout&amp;logout=logout" id="logout" rel="nofollow">Logout</a>
+            </li>
+        </ul>
+        <div id="locationline">
+
+            <ul id="pagelocation">
+                <li>
+                    <a href="/fswiki/FsTutorial">FsTutorial</a>
+                </li>
+                <li>
+                    <a class="backlink" href="/fswiki/FsTutorial/OutputData_freeview?action=fullsearch&amp;context=180&amp;value=linkto%3A%22FsTutorial%2FOutputData_freeview%22" rel="nofollow" title="Click to do a full-text search for this title">OutputData_freeview</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <ul id="pagetrail">
+            <li>
+                <a href="/fswiki/FreeSurferWiki">FreeSurferWiki</a>
+            </li>
+            <li>
+                <a href="/fswiki/Tutorials">Tutorials</a>
+            </li>
+            <li>
+                <a href="/fswiki/FsTutorial/OutputData_freeview">OutputData_freeview</a>
+            </li>
+        </ul>
+
+        <ul id="navibar">
+            <li class="wikilink">
+                <a href="/fswiki/FreeSurferWiki">FreeSurferWiki</a>
+            </li>
+            <li class="wikilink">
+                <a href="/fswiki/RecentChanges">RecentChanges</a>
+            </li>
+            <li class="wikilink">
+                <a href="/fswiki/FindPage">FindPage</a>
+            </li>
+            <li class="wikilink">
+                <a href="/fswiki/HelpContents">HelpContents</a>
+            </li>
+            <li class="userlink current">
+                <a href="/fswiki/FsTutorial/OutputData_freeview">OutputData_freeview</a>
+            </li>
+        </ul>
+
+        <div id="pageline">
+            <hr style="display:none;">
+        </div>
+
+        <ul class="editbar">
+            <li>
+                <a href="/fswiki/FsTutorial/OutputData_freeview?action=edit&amp;editor=text" name="texteditlink" rel="nofollow">Edit (Text)</a>
+            </li>
+            <li class="toggleCommentsButton" style="display:none;">
+                <a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a>
+            </li>
+            <li>
+                <a class="nbsupplementation" href="/fswiki/FsTutorial/OutputData_freeview?action=supplementation" rel="nofollow">Discussion</a>
+            </li>
+            <li>
+                <a class="nbinfo" href="/fswiki/FsTutorial/OutputData_freeview?action=info" rel="nofollow">Info</a>
+            </li>
+            <li>
+                <a class="nbsubscribe" href="/fswiki/FsTutorial/OutputData_freeview?action=subscribe" rel="nofollow">Subscribe</a>
+            </li>
+            <li>
+                <a class="nbquicklink" href="/fswiki/FsTutorial/OutputData_freeview?action=quickunlink" rel="nofollow">Remove Link</a>
+            </li>
+            <li>
+                <a class="nbattachments" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile" rel="nofollow">Attachments</a>
+            </li>
+            <li>
+                <form class="actionsmenu" method="GET" action="/fswiki/FsTutorial/OutputData_freeview">
+                    <div>
+                        <label>More Actions:</label>
+                        <select name="action" onchange="if ((this.selectedIndex != 0) &&
+                                              (this.options[this.selectedIndex].disabled == false)) {
+                                        this.form.submit();
+                                    }
+                                    this.selectedIndex = 0;">
+                            <option value="raw">Raw Text</option>
+                            <option value="print">Print View</option>
+                            <option value="RenderAsDocbook">Render as Docbook</option>
+                            <option value="refresh">Delete Cache</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="SpellCheck">Check Spelling</option>
+                            <option value="LikePages">Like Pages</option>
+                            <option value="LocalSiteMap">Local Site Map</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="RenamePage">Rename Page</option>
+                            <option value="DeletePage">Delete Page</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="SubscribeUser">Subscribe User</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="Despam">Remove Spam</option>
+                            <option value="revert">Revert to this revision</option>
+                            <option value="PackagePages">Package Pages</option>
+                            <option value="SyncPages">Sync Pages</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="Load">Load</option>
+                            <option value="Save">Save</option>
+                            <option value="SlideShow">SlideShow</option>
+                        </select>
+                        <input type="submit" value="Do">
+
+                    </div>
+                    <script type="text/javascript">
+                    //// Init menu
+                    actionsMenuInit('More Actions:');
+                    //-->
+                    </script>
+                </form>
+            </li>
+        </ul>
+
+    </div>
+
+    <div id="page" lang="en" dir="ltr">
+        <div dir="ltr" id="content" lang="en">
+            <span class="anchor" id="top"></span>
+            <span class="anchor" id="line-1"></span>
+            <span class="anchor" id="line-2"></span>
+            <span class="anchor" id="line-3"></span>
+            <span class="anchor" id="line-4"></span>
+            <span class="anchor" id="line-5"></span>
+            <span class="anchor" id="line-6"></span>
+            <span class="anchor" id="line-7"></span>
+            <span class="anchor" id="line-8"></span>
+            <span class="anchor" id="line-9"></span>
+            <span class="anchor" id="line-10"></span>
+            <span class="anchor" id="line-11"></span>
+            <span class="anchor" id="line-12"></span>
+            <span class="anchor" id="line-13"></span>
+            <p class="line867">
+                <a href="/fswiki/Tutorials">Back to list of all tutorials</a>
+                <span class="anchor" id="line-14"></span>
+                <span class="anchor" id="line-15"></span>
+            <p class="line867">
+                <a href="/fswiki/VirtualCourse">Back to course page</a>
+                <span class="anchor" id="line-16"></span>
+                <span class="anchor" id="line-17"></span>
+            <p class="line867">
+            <h1 id="Introduction_to_Freesurfer_Output">Introduction to Freesurfer Output</h1>
+            <span class="anchor" id="line-18"></span>
+            <p class="line874">
+                In this exercise, you will visualize and inspect correctly processed output data so that you can become familiar with what the end product should look like.  The exercise will take you through a variety of output, but is not necessarily the recommended procedure to take when trying to verify each subject for a real study.  Some outputs are only necessary to check when troubleshooting, for example. However, it is a good idea for new users to become familiar with the variety of outputs and how to view them. 
+                <span class="anchor" id="line-19"></span>
+                <span class="anchor" id="line-20"></span>
+            <p class="line867">
+                <hr class="hr4"/>
+            <p class="line874">
+                <span class="anchor" id="line-21"></span>
+                <span class="anchor" id="line-22"></span>
+            <p class="line867">
+            <h2 id="Preparations">Preparations</h2>
+            <span class="anchor" id="line-23"></span>
+            <p class="line867">
+            <h3 id="If_You.27re_at_an_Organized_Course">If You're at an Organized Course</h3>
+            <span class="anchor" id="line-24"></span>
+            <p class="line862">
+                If you are taking one of the formally organized courses, everything has been set up for you on the provided laptop. The only thing you will need to do is run the following commands in 
+                <em>every</em>
+                <strong>new</strong>
+                 terminal window (aka shell) you open throughout this  tutorial. Copy and paste the commands below to get started: 
+                <span class="anchor" id="line-25"></span>
+                <span class="anchor" id="line-26"></span>
+            <p class="line867">
+                <span class="anchor" id="line-27"></span>
+                <span class="anchor" id="line-28"></span>
+                <span class="anchor" id="line-29"></span>
+            <pre>
+                <span class="anchor" id="line-1"></span>
+                export SUBJECTS_DIR=$TUTORIAL_DATA/buckner_data/tutorial_subjs
+                <span class="anchor" id="line-2"></span>
+                cd $SUBJECTS_DIR
+            </pre>
+            <span class="anchor" id="line-30"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-31"></span>
+                <em>To copy: Highlight the command in the box above, right click and select copy (or use keyboard shortcut Ctrl+c), then use the middle button of your mouse to click inside the terminal window to paste (or use the keyboard shortcut Ctrl+Shift+v).Press enter to run the command.</em>
+                 These two commands set the 
+                <tt>SUBJECTS_DIR</tt>
+                 variable to the directory where the data is stored and then navigates into this directory. You can now skip ahead to the tutorial (below the gray line). 
+                <span class="anchor" id="line-32"></span>
+                <span class="anchor" id="line-33"></span>
+            <p class="line867">
+            <h3 id="If_You.27re_not_at_an_Organized_Course">If You're not at an Organized Course</h3>
+            <span class="anchor" id="line-34"></span>
+            <p class="line862">
+                If you are 
+                <strong>NOT</strong>
+                 taking one of the formally organized courses, then to follow this exercise exactly be sure you've downloaded the 
+                <a href="/fswiki/FsTutorial/Data">tutorial data set</a>
+                 before you begin. If you choose not to download the data set you can follow these instructions on your own data, but you will have to substitute your own data paths and subject names. These are the commands that you need to run before getting started: 
+                <span class="anchor" id="line-35"></span>
+                <span class="anchor" id="line-36"></span>
+            <p class="line867">
+                <span class="anchor" id="line-37"></span>
+                <span class="anchor" id="line-38"></span>
+                <span class="anchor" id="line-39"></span>
+                <span class="anchor" id="line-40"></span>
+                <span class="anchor" id="line-41"></span>
+            <pre>
+                <span class="anchor" id="line-1-1"></span>
+                &lt;source_freesurfer&gt;
+                <span class="anchor" id="line-2-1"></span>
+                export TUTORIAL_DATA=&lt;path_to_your_tutorial_data&gt;
+                <span class="anchor" id="line-3"></span>
+                export SUBJECTS_DIR=$TUTORIAL_DATA/buckner_data/tutorial_subjs
+                <span class="anchor" id="line-4"></span>
+                cd $SUBJECTS_DIR
+            </pre>
+            <span class="anchor" id="line-42"></span>
+            <p class="line867">
+                <hr class="hr4"/>
+            <p class="line874">
+                <span class="anchor" id="line-43"></span>
+                <span class="anchor" id="line-44"></span>
+            <p class="line867">
+            <h2 id="Viewing_Volumes_with_Freeview">Viewing Volumes with Freeview</h2>
+            <span class="anchor" id="line-45"></span>
+            <p class="line874">
+                With one Freeview command line, you can load several output volumes, such as brainmask.mgz and wm.mgz; the surfaces, rh.white and lh.white; and the subcortical segmentation, aseg.mgz. Copy and paste the command below inside the terminal window and press enter: 
+                <span class="anchor" id="line-46"></span>
+                <span class="anchor" id="line-47"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-48"></span>
+                <span class="anchor" id="line-49"></span>
+                <span class="anchor" id="line-50"></span>
+                <span class="anchor" id="line-51"></span>
+                <span class="anchor" id="line-52"></span>
+                <span class="anchor" id="line-53"></span>
+                <span class="anchor" id="line-54"></span>
+                <span class="anchor" id="line-55"></span>
+                <span class="anchor" id="line-56"></span>
+                <span class="anchor" id="line-57"></span>
+                <span class="anchor" id="line-58"></span>
+            <pre>
+                <span class="anchor" id="line-1-2"></span>
+                freeview -v \
+                <span class="anchor" id="line-2-2"></span>
+                good_output/mri/T1.mgz \
+                <span class="anchor" id="line-3-1"></span>
+                good_output/mri/wm.mgz \
+                <span class="anchor" id="line-4-1"></span>
+                good_output/mri/brainmask.mgz \
+                <span class="anchor" id="line-5"></span>
+                good_output/mri/aseg.mgz:colormap=lut:opacity=0.2 \
+                <span class="anchor" id="line-6"></span>
+                -f good_output/surf/lh.white:edgecolor=blue \
+                <span class="anchor" id="line-7"></span>
+                good_output/surf/lh.pial:edgecolor=red \
+                <span class="anchor" id="line-8"></span>
+                good_output/surf/rh.white:edgecolor=blue \
+                <span class="anchor" id="line-9"></span>
+                good_output/surf/rh.pial:edgecolor=red
+            </pre>
+            <span class="anchor" id="line-59"></span>
+            <p class="line867">
+                <strong>NOTE</strong>
+                : The backslash allows you to copy and paste multiple lines of code as one command (otherwise, separating the command onto different lines tells Linux they are different commands to be run separately). We use the backslash throughout the tutorials to display the commands in a more easy-to-read manner, while still allowing you to copy and paste. When you are done with the course &amp; do not need to copy and paste from the tutorials, the backslash is not necessary to make the command work. 
+                <span class="anchor" id="line-60"></span>
+                <span class="anchor" id="line-61"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-62"></span>
+                Some notes on the above command line: 
+                <span class="anchor" id="line-63"></span>
+                <span class="anchor" id="line-64"></span>
+            <ul>
+                <li>
+                    good_output is the name of the subject 
+                    <span class="anchor" id="line-65"></span>
+                </li>
+                <li>
+                    The flag -v is used to open some of the most commonly used volumes including: 
+                    <span class="anchor" id="line-66"></span>
+                    <ul>
+                        <li>
+                            brainmask.mgz : skull-stripped volume primarily used for troubleshooting 
+                            <span class="anchor" id="line-67"></span>
+                        </li>
+                        <li>
+                            wm.mgz : white matter mask also used for troubleshooting 
+                            <span class="anchor" id="line-68"></span>
+                        </li>
+                        <li>
+                            <p class="line862">
+                                aseg.mgz : subcortical segmentation loaded with its corresponding color table and at a low opacity. For more information on the subcortical segmentation, see 
+                                <a href="/fswiki/SubcorticalSegmentation">here</a>
+                                . 
+                                <span class="anchor" id="line-69"></span>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    The flag -f is used to load surfaces 
+                    <span class="anchor" id="line-70"></span>
+                    <ul>
+                        <li>
+                            <p class="line862">
+                                white &amp; pial surfaces are loaded for each hemisphere &amp; with color indicated by 'edgecolor' 
+                                <span class="anchor" id="line-71"></span>
+                                <span class="anchor" id="line-72"></span>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="line874">
+                After hitting enter, a Freeview window should open showing you the outputs you specified: 
+                <span class="anchor" id="line-73"></span>
+                <span class="anchor" id="line-74"></span>
+            <p class="line867">
+                <img alt="good_output_slice128_crop_new.png" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=good_output_slice128_crop_new.png" title="good_output_slice128_crop_new.png"/>
+                <br>
+                <span class="anchor" id="line-75"></span>
+                <span class="anchor" id="line-76"></span>
+            <p class="line874">
+                The menu on the left shows which files have been loaded. 
+                <span class="anchor" id="line-77"></span>
+                <span class="anchor" id="line-78"></span>
+            <p class="line862">
+                Use the 
+                <img alt="sliceoptions.jpeg" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=sliceoptions.jpeg" title="sliceoptions.jpeg"/>
+                 buttons at the top to change which orthogonal view appears in the main viewing window.  Let's go with coronal for now. You can also use the 
+                <img alt="viewingoptions.jpeg" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=viewingoptions.jpeg" title="viewingoptions.jpeg"/>
+                 buttons to change the organization of the viewing panes. To change which brain slice you are viewing, use the 'Page Up' or 'Page Down' keys on your keyboard or the up and down arrows. (Mac users: press the fn key while using the up and down arrows.) 
+                <span class="anchor" id="line-79"></span>
+                <span class="anchor" id="line-80"></span>
+            <p class="line874">
+                While Freeview can load many volumes at once, you cannot necessarily see them all at once. You are able to see whichever volume is at the top of the list in the menu on the left. An exception to this are volumes such as the wm.mgz and aseg.mz which can be made translucent, allowing you to view the information they contain simultaneously with the volume directly below it on the list. For example, you are currently seeing information from both the aseg (labeled structures) and the brainmask (voxel intensities). 
+                <span class="anchor" id="line-81"></span>
+                <span class="anchor" id="line-82"></span>
+            <p class="line862">
+                You can hide or turn off a layer by unchecking the check box next to the layer name. Try this out - uncheck the box next to 'aseg'. Now you can see just the brainmask. You can also use the up and down arrows (located below the menu on the left) to move the aseg down on the list, below the brainmask (try it!). Let's now move the wm volume to the top of the list but instead of using the arrows, try this shortcut: double click on where it says 'wm'. It should automatically move to the top. The menu should now look like this: 
+                <br>
+                <span class="anchor" id="line-83"></span>
+                <span class="anchor" id="line-84"></span>
+            <p class="line867">
+                <img alt="Menu.png" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=Menu.png" title="Menu.png"/>
+                <br>
+                <span class="anchor" id="line-85"></span>
+                <span class="anchor" id="line-86"></span>
+            <p class="line862">
+                and the viewing window should look like this: 
+                <br>
+                <span class="anchor" id="line-87"></span>
+                <span class="anchor" id="line-88"></span>
+            <p class="line867">
+                <img alt="wm_2025.png" class="attachment" height="363" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=wm_2025.png" title="wm_2025.png" width="434"/>
+                <span class="anchor" id="line-89"></span>
+                <span class="anchor" id="line-90"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line891">
+                        <strong>Keyboard Shortcut</strong>
+                        : Alt+c will allow you to quickly cycle through all the layers. Every time you hit it, the volume at the top of the list will move to the bottom of the list. Mac users, all Freeview keyboard shortcuts are located 
+                        <a href="/fswiki/MacCommands">here</a>
+                        . 
+                        <span class="anchor" id="line-91"></span>
+                        <span class="anchor" id="line-92"></span>
+                </li>
+            </ul>
+            <p class="line862">
+                When the Navigation button 
+                <img alt="nav.jpeg" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=nav.jpeg" title="nav.jpeg"/>
+                 is chosen, you can move the image in the viewing window around by holding down the middle mouse button and dragging the mouse where you want the image to go. Try it out. To zoom, scroll with the middle mouse button. In this navigation mode, notice the cursor (little red crosshair) moves to wherever you left click.  When you change the orientation (to axial or sagittal), you will be  viewing the slice that intersects with the cursor's location. To illustrate this point, if you are in the viewing pane selected here: 
+                <span class="anchor" id="line-93"></span>
+                <span class="anchor" id="line-94"></span>
+            <p class="line867">
+                <img alt="viewingoptions.jpeg" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=viewingoptions.jpeg" title="viewingoptions.jpeg"/>
+                <span class="anchor" id="line-95"></span>
+                <span class="anchor" id="line-96"></span>
+            <p class="line874">
+                You'll notice all the planes will shift based on where you move the cursor. 
+                <span class="anchor" id="line-97"></span>
+                <span class="anchor" id="line-98"></span>
+            <p class="line874">
+                One other important thing to note is that any action you do in the viewing window (i.e. erasing, changing brightness, etc.) will take place on whichever volume is currently highlighted in the left menu, regardless of which file is at the top of the list. 
+                <span class="anchor" id="line-99"></span>
+                <span class="anchor" id="line-100"></span>
+            <p class="line862">
+                Now that you know the basics, you can make your way through the data. To verify that FreeSurfer did a good job, you will want to check: 
+                <span class="anchor" id="line-101"></span>
+                <span class="anchor" id="line-102"></span>
+            <ol type="1">
+                <li>
+                    Whether the surfaces accurately follow the gray matter and white matter boundaries. 
+                    <span class="anchor" id="line-103"></span>
+                </li>
+                <li>
+                    Whether the aseg accurately follows the subcortical intensity boundaries. 
+                    <span class="anchor" id="line-104"></span>
+                    <span class="anchor" id="line-105"></span>
+                </li>
+            </ol>
+            <p class="line867">
+            <h3 id="Checking_the_Surfaces">Checking the Surfaces</h3>
+            <span class="anchor" id="line-106"></span>
+            <p class="line874">
+                Double click on 'brainmask' in the left menu to bring it to the top of the volume list. The white surface (blue line) is used to calculate total white matter volume and should accurately follow the boundary between white matter and gray matter. The pial surface (red line) is used to calculate cortical gray matter volume and should accurately follow the boundary between the gray matter and the CSF. 
+                <span class="anchor" id="line-107"></span>
+                <span class="anchor" id="line-108"></span>
+            <p class="line874">
+                As you scroll through the slices checking the surfaces for accuracy, keep in mind that you are looking at a 2-dimensional rendering of a 3-dimensional image - be sure to look at more than just one view (i.e., sagittal, coronal and horizontal). You can turn the surfaces off and on by checking and unchecking them in the left menu under where it says 'Surfaces'. As you do this, ask yourself: would you draw the boundary in the same location? 
+                <span class="anchor" id="line-109"></span>
+                <span class="anchor" id="line-110"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line891">
+                        <strong>Keyboard Shortcut</strong>
+                        : Alt+f will turn on and off whichever surface is highlighted in the menu window. 
+                        <span class="anchor" id="line-111"></span>
+                        <span class="anchor" id="line-112"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                To help verify accuracy, adjust the brightness and contrast so you can easily identify the shift in intensity between gray and white matter. To do this, left click on the image while holding down both the 'Shift' key and the middle (scroll wheel) button on your mouse, and drag your mouse. (Make sure the brainmask volume is highlighted in the left menu in order for this to work.) The other way to do this is via the 'Window' and 'Level' sliders underneath the left menu. 
+                <span class="anchor" id="line-113"></span>
+                <span class="anchor" id="line-114"></span>
+            <p class="line874">
+                There are regions where the surfaces are not intended to be accurate that you should be aware of: 
+                <span class="anchor" id="line-115"></span>
+                <span class="anchor" id="line-116"></span>
+            <ul>
+                <li>
+                    Areas around the hippocampus and amygdala. The surfaces will not completely include or exclude certain subcortical regions. These inaccuracies can be ignored as subcortical regions are excluded from the cortical measures and subcortical volume is measured by the aseg, not the surfaces. 
+                    <span class="anchor" id="line-117"></span>
+                    <ul>
+                        <li>
+                            For an example of this, scroll to coronal slice 128 (slice numbers appear in the upper right hand corner of the viewing window). 
+                            <span class="anchor" id="line-118"></span>
+                            <span class="anchor" id="line-119"></span>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="line867">
+                <span class="anchor" id="line-120"></span>
+            <p class="line867">
+            <h3 id="Subcortical_Segmentation">Subcortical Segmentation</h3>
+            <span class="anchor" id="line-121"></span>
+            <p class="line862">
+                Uncheck all of the surfaces.  Then check the box next to the aseg volume and double click it. The aseg volume will jump to the top of the left menu, above the brainmask volume.  
+                <br>
+                <br>
+                <img alt="good_output_5.3_sidebar_3.png" class="attachment" height="425" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=good_output_5.3_sidebar_3.png" title="good_output_5.3_sidebar_3.png" width="310"/>
+                <br>
+
+                 This will show the complete segmentation of the subcortical structures. 
+                <span class="anchor" id="line-122"></span>
+                <span class="anchor" id="line-123"></span>
+            <p class="line867">
+                <img alt="aparc_2025.png" class="attachment" height="423" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=aparc_2025.png" title="aparc_2025.png" width="435"/>
+                <span class="anchor" id="line-124"></span>
+                <span class="anchor" id="line-125"></span>
+            <p class="line874">
+                Each structure is labeled with a unique color/number distinction.  If you click on a voxel the structure's name and number label will be shown in the 'Cursor' section under the viewing window next to the word, 'aseg'. If you hover over a voxel where the cursor is not located, the value of that voxel will appear under the 'Mouse' section. 
+                <span class="anchor" id="line-126"></span>
+                <span class="anchor" id="line-127"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line891">
+                        <strong>Keyboard Shortcut</strong>
+                        : Alt+v will turn on and off the layer that is currently highlighted. 
+                        <span class="anchor" id="line-128"></span>
+                        <span class="anchor" id="line-129"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                Make sure 'aseg' is highlighted in the left menu and press Alt+v to turn it off and on. While doing this, make sure the aseg is accurately following the underlying intensity boundaries of each structure. You can also adjust the 'Opacity' slider to better see the underlying brainmask. 
+                <span class="anchor" id="line-130"></span>
+                <span class="anchor" id="line-131"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line891">
+                        <strong>Keyboard Shortcut</strong>
+                        : Alt+a and Alt+s will change the opacity of the layer that is currently highlighted. 
+                        <span class="anchor" id="line-132"></span>
+                        <span class="anchor" id="line-133"></span>
+                </li>
+            </ul>
+            <p class="line867">
+            <h3 id="Other_Things_To_Do_in_Freeview">Other Things To Do in Freeview</h3>
+            <span class="anchor" id="line-134"></span>
+            <p class="line874">
+                Below, we introduce you to other volumes and techniques which are good to be familiar with, especially when troubleshooting. 
+                <span class="anchor" id="line-135"></span>
+                <span class="anchor" id="line-136"></span>
+            <p class="line867">
+            <h4 id="Skull_Strip">Skull Strip</h4>
+            <span class="anchor" id="line-137"></span>
+            <p class="line862">
+                Close the aseg. As you scroll through the brainmask volume, notice that there is no skull left in your image. You should also not see any regions of cortex or cerebellum missing from this volume.  Bring the T1.mgz to the top of the volume list and toggle between it and the brainmask.mgz volume (Alt+v) to verify that the skullstrip has worked properly. In the 
+                <a href="/fswiki/FsTutorial/TroubleshootingData">TroubleshootingData</a>
+                 tutorial, we'll go over what to do if there was a skull strip error. 
+                <span class="anchor" id="line-138"></span>
+                <span class="anchor" id="line-139"></span>
+            <p class="line867">
+            <h4 id="Intensity_Normalization">Intensity Normalization</h4>
+            <span class="anchor" id="line-140"></span>
+            <p class="line862">
+                Scroll through the brainmask volume and notice that the intensity is uniform throughout.  You should not see any very bright or very dark spots in the white matter or gray matter.  If you click on a voxel in the white matter, you can see that it has been normalized to an intensity of (or close to) 110 (look under the Cursor section next to where it says 'brainmask'). When wm voxels are far from a value of 110, they may be erroneously excluded from the white surface. By "close to," we mean wm voxels have an intensity value of somewhere between 100 and 110. By "far from," we mean wm voxels are between a value of 85 and 100. In the 
+                <a href="/fswiki/FsTutorial/TroubleshootingData">TroubleshootingData</a>
+                 tutorial, we'll go over what to do if there is an intensity normalization error. 
+                <span class="anchor" id="line-141"></span>
+                <span class="anchor" id="line-142"></span>
+            <p class="line867">
+            <h4 id="WM_Volume">WM Volume</h4>
+            <span class="anchor" id="line-143"></span>
+            <p class="line862">
+                Recheck all of the surfaces and then double click on the wm volume to bring it to the top of the list. This volume is FreeSurfer's initial segmentation of the white matter (shown in gray) with additions from the automatic topology fixer (in white). This "mask" is the starting point for the white surface which grows out from here and stops at a more accurate location using the intensity gradients in the brainmask.mgz volume as a guide. The wm.mgz can be used to add missing wm voxels or delete voxels that are not white matter but were included in the surface. In the 
+                <a href="/fswiki/FsTutorial/TroubleshootingDataV6.0">TroubleshootingData</a>
+                 tutorial, we'll go over how to do this and when. For now, it will be good to learn how to change the wm mask to a heat overlay for ease of editing. The "heat" setting is used for editing because it allows us to be able to see the underlying anatomy, while still being able to locate inaccuracies in the wm.mgz "mask." You can also use 'Jet' overlay, if you prefer. With wm highlighted in the left menu, take a look at the options next to Color Map and choose 'Heat' or 'Jet'. Then adjust the opacity so you can also see the brainmask underneath (down to around 0.20).  It should look like this: 
+                <span class="anchor" id="line-144"></span>
+                <span class="anchor" id="line-145"></span>
+            <p class="line867">
+                <img alt="Good_Output_Heat.png" class="attachment" height="423" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=Good_Output_Heat.png" title="Good_Output_Heat.png" width="435"/>
+                <span class="anchor" id="line-146"></span>
+                <span class="anchor" id="line-147"></span>
+            <p class="line862">
+                This could have also be done via commandline when first loading the wm in Freeview if we used this command: 
+                <tt>freeview&nbsp;-v&nbsp;wm.mgz:colormap=heat:opacity=0.25&nbsp;brainmask.mgz</tt>
+                 (
+                <strong>Note: You don't need to run this command.</strong>
+                ) 
+                <span class="anchor" id="line-148"></span>
+                <span class="anchor" id="line-149"></span>
+            <p class="line862">
+                You can now close Freeview by hitting the 
+                <strong>X</strong>
+                 on the display window or Ctrl-q. 
+                <span class="anchor" id="line-150"></span>
+                <span class="anchor" id="line-151"></span>
+            <p class="line867">
+            <h2 id="Viewing_Surfaces_in_3D_using_Freeview">Viewing Surfaces in 3D using Freeview</h2>
+            <span class="anchor" id="line-152"></span>
+            <p class="line874">
+                We're now going to view several surface overlays. You could view the volumes discussed above and the overlays discussed below all in one Freeview session. They are separated in this tutorial only for simplicity. The examples below are displayed only on the left hemisphere, however, you could also view just the right hemisphere or both hemispheres at the same time. Here are some surfaces you can look at with Freeview: 
+                <span class="anchor" id="line-153"></span>
+                <span class="anchor" id="line-154"></span>
+            <ul>
+                <li>
+                    pial, white and inflated surface 
+                    <span class="anchor" id="line-155"></span>
+                </li>
+                <li>
+                    sulcal and curvature maps 
+                    <span class="anchor" id="line-156"></span>
+                </li>
+                <li>
+                    thickness maps 
+                    <span class="anchor" id="line-157"></span>
+                </li>
+                <li>
+                    cortical parcellation 
+                    <span class="anchor" id="line-158"></span>
+                    <span class="anchor" id="line-159"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                You can load them all in Freeview with the command below (be patient while they all load): 
+                <span class="anchor" id="line-160"></span>
+                <span class="anchor" id="line-161"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-162"></span>
+                <span class="anchor" id="line-163"></span>
+                <span class="anchor" id="line-164"></span>
+                <span class="anchor" id="line-165"></span>
+                <span class="anchor" id="line-166"></span>
+                <span class="anchor" id="line-167"></span>
+                <span class="anchor" id="line-168"></span>
+                <span class="anchor" id="line-169"></span>
+                <span class="anchor" id="line-170"></span>
+            <pre>
+                <span class="anchor" id="line-1-3"></span>
+                freeview -f  good_output/surf/lh.pial:annot=aparc.annot:name=pial_aparc:visible=0 \
+                <span class="anchor" id="line-2-3"></span>
+                good_output/surf/lh.pial:annot=aparc.a2009s.annot:name=pial_aparc_des:visible=0 \
+                <span class="anchor" id="line-3-2"></span>
+                good_output/surf/lh.inflated:overlay=lh.thickness:overlay_threshold=0.1,3::name=inflated_thickness:visible=0 \
+                <span class="anchor" id="line-4-2"></span>
+                good_output/surf/lh.inflated:visible=0 \
+                <span class="anchor" id="line-5-1"></span>
+                good_output/surf/lh.white:visible=0 \
+                <span class="anchor" id="line-6-1"></span>
+                good_output/surf/lh.pial \
+                <span class="anchor" id="line-7-1"></span>
+                --viewport 3d
+            </pre>
+            <span class="anchor" id="line-171"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-172"></span>
+                Some notes on the above command line: 
+                <span class="anchor" id="line-173"></span>
+                <span class="anchor" id="line-174"></span>
+            <ul>
+                <li>
+                    <p class="line891">
+                        <tt>lh.pial:annot=aparc.annot</tt>
+                         loads the Desikan-Killiany cortical parcellation on the pial surface. 
+                        <tt>lh.pial:annot=aparc.a2009s.annot</tt>
+                         loads the Destrieux cortical parcellation on the pial surface. 
+                        <span class="anchor" id="line-175"></span>
+                    <ul>
+                        <li>
+                            <p class="line891">
+                                <tt>:name=pial_aparc:visible=0</tt>
+                                 changes which name shows up in the menu display and turns off this layer 
+                                <span class="anchor" id="line-176"></span>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <p class="line891">
+                        <tt>lh.inflated:overlay=lh.thickness:overlay_threshold=0.1,3</tt>
+                         loads the thickness overlay on top of the inflated surface and sets the min and max thresholds to display 
+                        <span class="anchor" id="line-177"></span>
+                        <span class="anchor" id="line-178"></span>
+                </li>
+            </ul>
+            <p class="line867">
+                <strong>Pial Surface</strong>
+                <br>
+
+                 The first volume you see is the pial surface. The pial surface here is the full 3D representation of the red surface you saw on each 2D slice of the brainmask volume, earlier in the tutorial. The green regions are gyri and the red regions are sulci.  With this surface, the sulci are mostly hidden.  Feel free to move the inflated brain around by left clicking on it and dragging the mouse. If you would like to put the brain back to its original state, go to 
+                <strong>View &gt; Reset View</strong>
+                , press Ctrl+r, or click the Reset button: 
+                <img alt="ResetButton.png" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=ResetButton.png" title="ResetButton.png"/>
+                <span class="anchor" id="line-179"></span>
+                <span class="anchor" id="line-180"></span>
+            <p class="line867">
+                <img alt="lh.pial.jpeg" class="attachment" height="331" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=lh.pial.jpeg" title="lh.pial.jpeg" width="420"/>
+                <span class="anchor" id="line-181"></span>
+                <span class="anchor" id="line-182"></span>
+            <p class="line874">
+                To get rid of the yellow lines being displayed on the surface (corresponding to the 3 slice views), right-click on the surface and check Hide All Slices, or hit Crtl+Shift+s. 
+                <span class="anchor" id="line-183"></span>
+                <span class="anchor" id="line-184"></span>
+            <p class="line867">
+                <strong>White Surface</strong>
+                <br>
+
+                 Press Alt+c to cycle to the white surface. 
+                <span class="anchor" id="line-185"></span>
+                <span class="anchor" id="line-186"></span>
+            <p class="line867">
+                <img alt="lh.white.jpeg" class="attachment" height="334" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=lh.white.jpeg" title="lh.white.jpeg" width="423"/>
+                <span class="anchor" id="line-187"></span>
+                <span class="anchor" id="line-188"></span>
+            <p class="line874">
+                The white surface shows the boundary between white matter and gray matter. It is the 3D representation of the blue surface you saw on the 2D slices of the brainmask. With this surface, we are able to see the sulci a bit better. You can inspect this surface by rotating it around as you wish. 
+                <span class="anchor" id="line-189"></span>
+                <span class="anchor" id="line-190"></span>
+            <p class="line867">
+                <strong>Inflated Surface</strong>
+                <br>
+
+                 Press Alt+c to cycle to the curvature on the inflated surface. With the inflated surface, you can fully see the sulci. If you look at the options next to 'Curvature' in the left menu pane, you can switch it to binary to see the curvature in grayscale. Or switch it to 'off' to see the smooth inflated surface. 
+                <span class="anchor" id="line-191"></span>
+                <span class="anchor" id="line-192"></span>
+            <p class="line867">
+                <img alt="lh.curv.jpeg" class="attachment" height="336" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=lh.curv.jpeg" title="lh.curv.jpeg" width="426"/>
+                <span class="anchor" id="line-193"></span>
+                <span class="anchor" id="line-194"></span>
+            <p class="line874">
+                The inflated surface can be helpful to find bumps, holes, or other defects that may need to be corrected. If you click on the inflated surface, you will see the coordinates of the vertex you clicked on in the 'Cursor' window. 
+                <span class="anchor" id="line-195"></span>
+                <span class="anchor" id="line-196"></span>
+            <p class="line867">
+                <strong>Thickness Map</strong>
+                <br>
+
+                 Press Alt+c to cycle to the thickness map on the inflated surface. 
+                <span class="anchor" id="line-197"></span>
+                <span class="anchor" id="line-198"></span>
+            <p class="line867">
+                <img alt="lh_thick.jpeg" class="attachment" height="337" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=lh_thick.jpeg" title="lh_thick.jpeg" width="427"/>
+                <span class="anchor" id="line-199"></span>
+                <span class="anchor" id="line-200"></span>
+            <p class="line867">
+                <strong>Cortical Parcellation</strong>
+                <br>
+
+                 Press Alt+c to cycle to the cortical parcellations. On the left is the Destrieux parcellation and on the right is the Desikan-Killiany parcellation. 
+                <span class="anchor" id="line-201"></span>
+                <span class="anchor" id="line-202"></span>
+            <p class="line867">
+                <img alt="DestrieuxAtlas.png" class="attachment" height="339" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=DestrieuxAtlas.png" title="DestrieuxAtlas.png" width="490"/>
+                <img alt="good_output_aparc_crop.png" class="attachment" height="339" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=good_output_aparc_crop.png" title="good_output_aparc_crop.png" width="540"/>
+                <span class="anchor" id="line-203"></span>
+                <span class="anchor" id="line-204"></span>
+            <p class="line874">
+                Click on a color and view the name of the cortical region in the 'Cursor' or 'Mouse' windows next to where it says 'aparc.annot'. Rotate the brain so you are looking at the medial wall. Notice that all subcortical gray matter is not a part of the surface labels (because again, those areas do not count towards the cortical surface measures). 
+                <span class="anchor" id="line-205"></span>
+                <span class="anchor" id="line-206"></span>
+            <p class="line862">
+                By default there are two parcellations that are made when recon-all is run. The two parcellations are the ?h.aparc.annot, created with the Desikan-Killiany atlas, and the ?h.aparc.a2009s.annot, created with the Destrieux atlas. The difference is the number and designation of the areas that are labeled. You can load the Destrieux parcellation by clicking on the drop down box next to 'Annotation' on the left panel and choosing 
+                <strong>Load from file...</strong>
+                . Browse to lh.aparc.a2009s.annot and hit 'Open'. 
+                <span class="anchor" id="line-207"></span>
+                <span class="anchor" id="line-208"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-209"></span>
+            <h2 id="Summary">Summary</h2>
+            <span class="anchor" id="line-210"></span>
+            <p class="line874">
+                By the end of this exercise, you should know: 
+                <span class="anchor" id="line-211"></span>
+                <span class="anchor" id="line-212"></span>
+            <ul>
+                <li>
+                    <p class="line862">
+                        How to visualize and inspect FreeSurfer data 
+                        <span class="anchor" id="line-213"></span>
+                </li>
+                <li>
+                    The command to visualize data in Freeview 
+                    <span class="anchor" id="line-214"></span>
+                </li>
+                <li>
+                    What to look for when visualizing data including that surfaces follow the gray and white matter boundaries and that the aseg.mgz accurately follows the subcortical intensity boundaries 
+                    <span class="anchor" id="line-215"></span>
+                </li>
+                <li>
+                    The regions around the hippocampus and amygdala are not intended to be accurate and these inaccuracies can be ignored as subcortical regions are excluded from cortical measures 
+                    <span class="anchor" id="line-216"></span>
+                </li>
+                <li>
+                    Surfaces can be viewed in 3D such as the pial, white, and inflated surfaces, sulcul and cortical maps, thickness maps, and cortical parcellation. 
+                    <span class="anchor" id="line-217"></span>
+                    <span class="anchor" id="line-218"></span>
+                </li>
+            </ul>
+            <p class="line862">
+                This tutorial was meant as an introduction to Freeview. For information on buttons or menu options not covered here, you can find out about them on the 
+                <a href="/fswiki/FreeviewGuide">FreeviewGuide</a>
+                 wiki. 
+                <span class="anchor" id="line-219"></span>
+                <span class="anchor" id="line-220"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-221"></span>
+            <h3 id="Exercise_1">Exercise 1</h3>
+            <span class="anchor" id="line-222"></span>
+            <p class="line867">
+                <strong>Difficulty:</strong>
+                 Beginner 
+                <span class="anchor" id="line-223"></span>
+                <span class="anchor" id="line-224"></span>
+            <p class="line867">
+                <strong>Goal:</strong>
+                 Practice basic Freeview tasks. 
+                <span class="anchor" id="line-225"></span>
+                <span class="anchor" id="line-226"></span>
+            <p class="line874">
+                In the examples above you looked at data from a subject called “good_output”. For this challenge complete the following tasks for subject “004”. 
+                <span class="anchor" id="line-227"></span>
+                <span class="anchor" id="line-228"></span>
+            <ol type="1">
+                <li>
+                    Open the subject’s aparc+aseg.mgz volume with a colormap of “lut”. 
+                    <span class="anchor" id="line-229"></span>
+                </li>
+                <li>
+                    Swap the view to sagittal 
+                    <span class="anchor" id="line-230"></span>
+                </li>
+                <li>
+                    Navigate with the arrow keys to find the right putamen 
+                    <span class="anchor" id="line-231"></span>
+                    <span class="anchor" id="line-232"></span>
+                </li>
+            </ol>
+            <p class="line867">
+                <em> Need a hint? </em>
+                <span class="anchor" id="line-233"></span>
+                <span class="anchor" id="line-234"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line862">
+                        Here is how you opened up a similar volume for the “good_output” subject: 
+                        <tt>&nbsp;freeview&nbsp;-v&nbsp;good_output/mri/aseg.mgz:colormap=lut&nbsp;</tt>
+                        <span class="anchor" id="line-235"></span>
+                </li>
+                <li style="list-style-type:none">
+                    <p class="line862">
+                        Please note that we were in the $TUTORIAL_DATA/buckner_data/tutorial_subjs directory when we used that command - so 
+                        <tt>&nbsp;cd&nbsp;</tt>
+                         there if you'd like to base your command off the above example. 
+                        <span class="anchor" id="line-236"></span>
+                        <span class="anchor" id="line-237"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                Want to know the answer? Click and drag to highlight and reveal the text below. 
+                <span class="anchor" id="line-238"></span>
+            <div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <p class="line862">cd $TUTORIAL_DATA/buckner_data/tutorial_subjs 
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <span class="anchor" id="line-239"></span>
+                                <p class="line862">freeview -v 004/mri/aparc+aseg.mgz:colormap=lut 
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <span class="anchor" id="line-240"></span>
+            <span class="anchor" id="line-241"></span>
+            <span class="anchor" id="line-242"></span>
+            <span class="anchor" id="line-243"></span>
+            <span class="anchor" id="line-244"></span>
+            <p class="line867">
+            <h3 id="Exercise_2">Exercise 2</h3>
+            <span class="anchor" id="line-245"></span>
+            <p class="line867">
+                <strong>Difficulty:</strong>
+                 Beginner 
+                <span class="anchor" id="line-246"></span>
+                <span class="anchor" id="line-247"></span>
+            <p class="line867">
+                <strong>Goal:</strong>
+                 Practice visualizing data with overlays. 
+                <span class="anchor" id="line-248"></span>
+                <span class="anchor" id="line-249"></span>
+            <ol type="1">
+                <li>
+                    Open 004’s lh.pial surface, with the overlay named lh.thickness, set the overlay to display with a threshold of 1,2 
+                    <span class="anchor" id="line-250"></span>
+                </li>
+                <li>
+                    Look up vertex 141813 
+                    <span class="anchor" id="line-251"></span>
+                </li>
+                <li>
+                    What is the thickness of this vertex? 
+                    <span class="anchor" id="line-252"></span>
+                    <span class="anchor" id="line-253"></span>
+                </li>
+            </ol>
+            <p class="line867">
+                <em> Need a hint? </em>
+                <span class="anchor" id="line-254"></span>
+                <span class="anchor" id="line-255"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    <p class="line862">
+                        Here is how you opened up a similar surface for the good_output subject, with thickness information: 
+                        <tt>&nbsp;freeview&nbsp;-f&nbsp;good_output/surf/lh.inflated:overlay=lh.thickness:overlay_threshold=0.1,3&nbsp;--viewport&nbsp;3d&nbsp;</tt>
+                        <span class="anchor" id="line-256"></span>
+                </li>
+                <li style="list-style-type:none">
+                    <p class="line862">
+                        And here is how you opened up a similar surface for the good_output subject with the Desikan-Killany parcellation: 
+                        <tt>&nbsp;freeview&nbsp;-f&nbsp;&nbsp;good_output/surf/lh.pial:annot=aparc.annot&nbsp;</tt>
+                        <span class="anchor" id="line-257"></span>
+                </li>
+                <li style="list-style-type:none">
+                    <p class="line862">
+                        Please note that we were in the $TUTORIAL_DATA/buckner_data/tutorial_subjs directory when we used that command - so 
+                        <tt>&nbsp;cd&nbsp;</tt>
+                         there if you'd like to base your command off the above example. 
+                        <span class="anchor" id="line-258"></span>
+                        <span class="anchor" id="line-259"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                Want to know the answer? Click and drag to highlight and reveal the text below. 
+                <span class="anchor" id="line-260"></span>
+            <div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <p class="line862">cd $TUTORIAL_DATA/buckner_data/tutorial_subjs 
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <span class="anchor" id="line-261"></span>
+                                <p class="line862">freeview -f 004/surf/lh.pial:overlay=lh.thickness:overlay_threshold=1,2 --viewport 3d 
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <span class="anchor" id="line-262"></span>
+            <span class="anchor" id="line-263"></span>
+            <span class="anchor" id="line-264"></span>
+            <span class="anchor" id="line-265"></span>
+            <span class="anchor" id="line-266"></span>
+            <p class="line867">
+            <h3 id="Exercise_3">Exercise 3</h3>
+            <span class="anchor" id="line-267"></span>
+            <p class="line867">
+                <strong>Difficulty:</strong>
+                 Beginner 
+                <span class="anchor" id="line-268"></span>
+                <span class="anchor" id="line-269"></span>
+            <p class="line867">
+                <strong>Goal:</strong>
+                 Practice opening multiple files at a time with 
+                <a class="nonexistent" href="/fswiki/FreeView">FreeView</a>
+                . 
+                <span class="anchor" id="line-270"></span>
+                <span class="anchor" id="line-271"></span>
+            <ul>
+                <li style="list-style-type:none">
+                    For this challenge start with this terminal command: 
+                    <span class="anchor" id="line-272"></span>
+                    <span class="anchor" id="line-273"></span>
+                </li>
+            </ul>
+            <p class="line867">
+                <tt>&nbsp;freeview&nbsp;-v&nbsp;004/mri/wm.mgz:colormap=jet&nbsp;004/mri/brainmask.mgz&nbsp;-f&nbsp;004/surf/lh.pial:edgecolor=blue&nbsp;004/surf/lh.white:edgecolor=red&nbsp;</tt>
+                <span class="anchor" id="line-274"></span>
+                <span class="anchor" id="line-275"></span>
+            <ul>
+                <li>
+                    Right now it only opens the left hemisphere pial and white matter surfaces, alter it to open both for the right hemisphere as well, with colors that match the left hemisphere side. 
+                    <span class="anchor" id="line-276"></span>
+                </li>
+                <li>
+                    Once you have the last command working, rearrange the volume layers in freesurfer so that the wm.mgz is at %20 opacity and the brainmask can be seen underneath it (this can also be done through altering the terminal command - you can choose which way to do so). 
+                    <span class="anchor" id="line-277"></span>
+                </li>
+                <li>
+                    You will need to be in $TUTORIAL_DATA/buckner_data/tutorial_subjs for the command to work, so cd there if needed 
+                    <span class="anchor" id="line-278"></span>
+                    <span class="anchor" id="line-279"></span>
+                </li>
+            </ul>
+            <p class="line874">
+                Want the solution? Click and drag to highlight and reveal the text below. 
+                <span class="anchor" id="line-280"></span>
+            <div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <p class="line862">cd $TUTORIAL_DATA/buckner_data/tutorial_subjs 
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #000000">
+                                <span class="anchor" id="line-281"></span>
+                                <p class="line862">freeview -v 004/mri/brainmask.mgz 004/mri/wm.mgz:colormap=jet:opacity=.2 -f 004/surf/lh.pial:edgecolor=blue 004/surf/lh.white:edgecolor=red 004/surf/rh.pial:edgecolor=blue 004/surf/rh.white:edgecolor=red 
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <span class="anchor" id="line-282"></span>
+            <span class="anchor" id="line-283"></span>
+            <span class="anchor" id="line-284"></span>
+            <span class="anchor" id="line-285"></span>
+            <span class="anchor" id="line-286"></span>
+            <p class="line867">
+            <h3 id="Exercise_4">Exercise 4</h3>
+            <span class="anchor" id="line-287"></span>
+            <p class="line867">
+                <strong>Difficulty:</strong>
+                 Intermediate - assumes some comfort with navigating Unix and 
+                <a class="nonexistent" href="/fswiki/FreeView">FreeView</a>
+                <span class="anchor" id="line-288"></span>
+                <span class="anchor" id="line-289"></span>
+            <p class="line867">
+                <strong>Goal:</strong>
+                 Export a series of images from 
+                <a class="nonexistent" href="/fswiki/FreeView">FreeView</a>
+                 and stitch them together to create a GIF. 
+                <span class="anchor" id="line-290"></span>
+                <span class="anchor" id="line-291"></span>
+            <ol type="1">
+                <li>
+                    Open up any surface from the tutorial data 
+                    <span class="anchor" id="line-292"></span>
+                </li>
+                <li>
+                    <p class="line862">
+                        Set the viewport to 3d view, right click in the viewport and select 
+                        <tt>&nbsp;Hide&nbsp;All&nbsp;Slices&nbsp;</tt>
+                        <span class="anchor" id="line-293"></span>
+                </li>
+                <li>
+                    <p class="line862">
+                        In the 
+                        <tt>&nbsp;File&nbsp;</tt>
+                         menu, select 
+                        <tt>&nbsp;Save&nbsp;Movie&nbsp;Frames&nbsp;</tt>
+                        <span class="anchor" id="line-294"></span>
+                </li>
+                <li>
+                    <p class="line862">
+                        Set up the options as in the following picture - you will need to create a new directory in the /home/vboxuser/tutorial_data directory to save the output to. 
+                        <img alt="gif_save_2025.png" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=gif_save_2025.png" title="gif_save_2025.png" width="600"/>
+                        <span class="anchor" id="line-295"></span>
+                </li>
+                <li>
+                    Select 'Write' once you have set up the options and created a new directory for your gif 
+                    <span class="anchor" id="line-296"></span>
+                </li>
+                <li>
+                    In a terminal, navigate to the new directory you output the movie data to. 
+                    <span class="anchor" id="line-297"></span>
+                </li>
+                <li>
+                    <p class="line862">
+                        Run this command: 
+                        <tt>&nbsp;convert&nbsp;-delay&nbsp;.1&nbsp;*.png&nbsp;brainanim.gif&nbsp;</tt>
+                        <strong>
+                            note that if you are at the 2026 
+                            <a href="/fswiki/FreeSurfer">FreeSurfer</a>
+                             course, this command is not installed on your VM and may not work.
+                        </strong>
+                        <span class="anchor" id="line-298"></span>
+                    <ul>
+                        <li>
+                            <p class="line862">
+                                Note: convert is from the 
+                                <a class="nonexistent" href="/fswiki/ImageMagick">ImageMagick</a>
+                                 library, this is setup on the course computers. If you are doing the tutorials from home you can get a copy of 
+                                <a class="nonexistent" href="/fswiki/ImageMagick">ImageMagick</a>
+                                 here 
+                                <a class="https" href="https://imagemagick.org/index.php">https://imagemagick.org/index.php</a>
+                                <span class="anchor" id="line-299"></span>
+                        </li>
+                        <li>
+                            <p class="line891">
+                                <tt>&nbsp;-delay&nbsp;</tt>
+                                 determines the gap between frames, 
+                                <tt>&nbsp;*.png&nbsp;</tt>
+                                 selects all png files in the working directory, 
+                                <tt>&nbsp;brainanim.gif&nbsp;</tt>
+                                 is the output name. 
+                                <span class="anchor" id="line-300"></span>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <p class="line862">
+                        To view your GIF, open it with firefox 
+                        <tt>&nbsp;firefox&nbsp;brainanim.gif&nbsp;</tt>
+                        <span class="anchor" id="line-301"></span>
+                        <span class="anchor" id="line-302"></span>
+                </li>
+            </ol>
+            <p class="line867">
+                <img alt="brainanim.gif" class="attachment" src="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile&amp;do=get&amp;target=brainanim.gif" title="brainanim.gif" width="300"/>
+                <span class="anchor" id="line-303"></span>
+                <span class="anchor" id="line-304"></span>
+            <p class="line867">
+                <hr/>
+            <p class="line874">
+                <span class="anchor" id="line-305"></span>
+            <h2 id="Quiz">Quiz</h2>
+            <span class="anchor" id="line-306"></span>
+            <p class="line862">
+                You can test your knowledge of this tutorial by 
+                <a class="https" href="https://forms.gle/mNryhwtiJDR53y17A">clicking here</a>
+                 for a quiz! 
+                <span class="anchor" id="line-307"></span>
+                <span class="anchor" id="line-308"></span>
+            <p class="line867">
+                <hr class="hr1"/>
+            <p class="line874">
+                <span class="anchor" id="line-309"></span>
+                <a href="/fswiki/Tutorials">Back to list of all tutorials</a>
+                <span class="anchor" id="line-310"></span>
+                <span class="anchor" id="line-311"></span>
+            <p class="line867">
+                <a href="/fswiki/VirtualCourse">Back to course page</a>
+                <span class="anchor" id="line-312"></span>
+                <span class="anchor" id="bottom"></span>
+        </div>
+        <p id="pageinfo" class="info" lang="en" dir="ltr">
+            FsTutorial/OutputData_freeview  (last edited 2026-06-03 11:04:35 by 
+            <span title="LiamrSennott @ 10.176.107.244[10.176.107.244]">
+                <a class="nonexistent" href="/fswiki/LiamrSennott" title="LiamrSennott @ 10.176.107.244[10.176.107.244]">LiamrSennott</a>
+            </span>
+            )
+        </p>
+
+        <div id="pagebottom"></div>
+    </div>
+
+    <div id="footer">
+        <ul class="editbar">
+            <li>
+                <a href="/fswiki/FsTutorial/OutputData_freeview?action=edit&amp;editor=text" name="texteditlink" rel="nofollow">Edit (Text)</a>
+            </li>
+            <li class="toggleCommentsButton" style="display:none;">
+                <a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a>
+            </li>
+            <li>
+                <a class="nbsupplementation" href="/fswiki/FsTutorial/OutputData_freeview?action=supplementation" rel="nofollow">Discussion</a>
+            </li>
+            <li>
+                <a class="nbinfo" href="/fswiki/FsTutorial/OutputData_freeview?action=info" rel="nofollow">Info</a>
+            </li>
+            <li>
+                <a class="nbsubscribe" href="/fswiki/FsTutorial/OutputData_freeview?action=subscribe" rel="nofollow">Subscribe</a>
+            </li>
+            <li>
+                <a class="nbquicklink" href="/fswiki/FsTutorial/OutputData_freeview?action=quickunlink" rel="nofollow">Remove Link</a>
+            </li>
+            <li>
+                <a class="nbattachments" href="/fswiki/FsTutorial/OutputData_freeview?action=AttachFile" rel="nofollow">Attachments</a>
+            </li>
+            <li>
+                <form class="actionsmenu" method="GET" action="/fswiki/FsTutorial/OutputData_freeview">
+                    <div>
+                        <label>More Actions:</label>
+                        <select name="action" onchange="if ((this.selectedIndex != 0) &&
+                                              (this.options[this.selectedIndex].disabled == false)) {
+                                        this.form.submit();
+                                    }
+                                    this.selectedIndex = 0;">
+                            <option value="raw">Raw Text</option>
+                            <option value="print">Print View</option>
+                            <option value="RenderAsDocbook">Render as Docbook</option>
+                            <option value="refresh">Delete Cache</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="SpellCheck">Check Spelling</option>
+                            <option value="LikePages">Like Pages</option>
+                            <option value="LocalSiteMap">Local Site Map</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="RenamePage">Rename Page</option>
+                            <option value="DeletePage">Delete Page</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="SubscribeUser">Subscribe User</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="Despam">Remove Spam</option>
+                            <option value="revert">Revert to this revision</option>
+                            <option value="PackagePages">Package Pages</option>
+                            <option value="SyncPages">Sync Pages</option>
+                            <option value="show" disabled class="disabled">------------------------</option>
+                            <option value="Load">Load</option>
+                            <option value="Save">Save</option>
+                            <option value="SlideShow">SlideShow</option>
+                        </select>
+                        <input type="submit" value="Do">
+
+                    </div>
+                    <script type="text/javascript">
+                    //// Init menu
+                    actionsMenuInit('More Actions:');
+                    //-->
+                    </script>
+                </form>
+            </li>
+        </ul>
+
+        <ul id="credits">
+            <li>
+                <a href="http://moinmo.in/" title="This site uses the MoinMoin Wiki software.">MoinMoin Powered</a>
+            </li>
+            <li>
+                <a href="http://moinmo.in/Python" title="MoinMoin is written in Python.">Python Powered</a>
+            </li>
+            <li>
+                <a href="http://moinmo.in/GPL" title="MoinMoin is GPL licensed.">GPL licensed</a>
+            </li>
+            <li>
+                <a href="http://validator.w3.org/check?uri=referer" title="Click here to validate this page.">Valid HTML 4.01</a>
+            </li>
+        </ul>
+
+    </div>
+</body>
+</html>
+

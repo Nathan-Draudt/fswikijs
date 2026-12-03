@@ -1,0 +1,3 @@
+= Lab Machines =
+
+see [[LCNComputers]]
