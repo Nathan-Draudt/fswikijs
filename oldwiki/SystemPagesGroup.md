@@ -1,0 +1,12 @@
+##language: en
+This is a list of all group pages grouping system pages of one language each:
+
+ * SystemPagesInDanishGroup
+ * SystemPagesInEnglishGroup
+ * SystemPagesInFrenchGroup
+ * SystemPagesInGermanGroup
+ * SystemPagesInItalianGroup
+ * SystemPagesInSwedishGroup
+
+/!\ If you do a new translation, please add your group page here.
+
