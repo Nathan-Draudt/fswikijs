@@ -1,0 +1,2 @@
+##language:de
+Für ein Beispiel eines mit MoinMoin erstellten Folienvortrags siehe WikiSchulung/BasisEinführung.
