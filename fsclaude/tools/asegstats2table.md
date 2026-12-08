@@ -1,11 +1,29 @@
 ---
-title: asegstats2table
-description: 
-published: true
-date: 2026-08-17T17:50:17.685Z
-tags: 
-editor: markdown
-dateCreated: 2026-08-17T17:50:14.864Z
+title: "asegstats2table"
+type: tool
+fs_version: "8.2.0"
+source_language: "Python"
+source_files:
+  - "scripts/asegstats2table"
+families:
+  - "scripts"
+recon_all_stage: null
+related:
+  - "[[mri_segstats]]"
+  - "[[stats-format]]"
+  - "[[color-lut]]"
+  - "[[aparcstats2table]]"
+  - "[[fsgd-format]]"
+status: draft
+confidence: medium
+last_agent_update: 2026-04-21
+gaps:
+  - "Placeholder_Segmentation resolution logic uses Python 2-style iteritems() — may fail in some Python 3 environments"
+  - "stiv scaling uses SegmentedTotalIntracranialVol key; not confirmed whether this matches the ShortName used in all FS versions"
+tags:
+  - statistics
+  - table
+  - segmentation
 ---
 
 # asegstats2table

@@ -1,11 +1,30 @@
 ---
-title: aparcstats2table
-description: 
-published: true
-date: 2026-08-17T17:48:51.635Z
-tags: 
-editor: markdown
-dateCreated: 2026-08-17T17:48:45.733Z
+title: "aparcstats2table"
+type: tool
+fs_version: "8.2.0"
+source_language: "Python"
+source_files:
+  - "scripts/aparcstats2table"
+families:
+  - "scripts"
+recon_all_stage: null
+related:
+  - "[[mris_anatomical_stats]]"
+  - "[[stats-format]]"
+  - "[[parcellation-schemes]]"
+  - "[[asegstats2table]]"
+  - "[[mri_segstats]]"
+  - "[[fsgd-format]]"
+status: draft
+confidence: medium
+last_agent_update: 2026-04-21
+gaps:
+  - "Behaviour of --etiv when eTIV is absent from the stats file (bare except clause silently exits)"
+  - "Effect of --scale on the eTIV and BrainSegVolNotVent columns that bypass hemi/measure decoration"
+tags:
+  - statistics
+  - table
+  - parcellation
 ---
 
 # aparcstats2table
