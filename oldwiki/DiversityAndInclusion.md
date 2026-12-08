@@ -1,1 +1,0 @@
-The FreeSurfer crew and the Lab for Computational Neuroimaging believe that diversity makes our software, and our lives, better, stronger and more robust. We are committed to including and supporting individuals of all races, genders, ages, religions, identities, national origins, and experiences as both contributors and users.

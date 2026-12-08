@@ -1,2 +1,0 @@
- * ToolGuides
- * ScriptingGuides

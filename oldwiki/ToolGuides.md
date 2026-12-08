@@ -1,2 +1,0 @@
- * TkMeditGuide
- * TkSurferGuide

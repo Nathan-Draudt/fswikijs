@@ -1,1 +1,0 @@
-see [[WikiPedia:CamelCase|CamelCase]]

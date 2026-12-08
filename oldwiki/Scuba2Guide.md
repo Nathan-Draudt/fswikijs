@@ -1,5 +1,0 @@
-  1. [[/Scuba2Introduction|Introduction]]
-  1. [[/Scuba2GeneralUsage|General Usage]]
-  1. [[/Scuba2WorkingWithData|Working With Data]]
-    1. [[/ScubaWorkingWithData/Scuba2DTIVolumes|DTI Volumes]]
-    1. [[/ScubaWorkingWithData/Scuba2POI|Path of Interest (POI and poistats)]]

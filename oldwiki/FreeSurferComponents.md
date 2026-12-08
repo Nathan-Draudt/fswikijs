@@ -1,1 +1,0 @@
-Describe FreeSurferComponents here.

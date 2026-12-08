@@ -1,3 +1,0 @@
- * FreeSurfer
- * FsFast
- * FreeDiffusion

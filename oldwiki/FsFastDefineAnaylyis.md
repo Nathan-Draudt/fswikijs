@@ -1,1 +1,0 @@
- ["mkanalysis-sess.new"] -analysis [analysis] -TR [TR] -paradigm [paradigm.par] -designtype [design] -funcstem fmc[smX] -inorm -nskip [n] -mcextreg -nconditions [n] -ncycles [n] -mask brain -gammafit 2.25 1.25 -runlistfile [runlist] -force

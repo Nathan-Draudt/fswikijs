@@ -1,2 +1,0 @@
-Wiki Config Help
-<<WikiConfigHelp>>

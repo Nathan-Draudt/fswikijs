@@ -1,2 +1,0 @@
- * [[talairach]]
- * [[talairach_mgh]]
