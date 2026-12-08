@@ -1,11 +1,18 @@
 ---
-title: recon-all
-description: recon-all FAQ
-published: true
-date: 2026-08-04T15:19:40.263Z
-tags: 
-editor: markdown
-dateCreated: 2026-08-04T15:19:37.433Z
+title: "recon-all — Frequently Asked Questions"
+type: faq
+fs_version: "8.2.0"
+entry_count: 25
+status: review
+last_agent_update: 2026-05-18
+tags:
+  - faq
+  - recon-all
+  - autorecon
+  - pipeline
+  - editing
+  - flair
+  - synthseg-flag
 ---
 
 # recon-all — Frequently Asked Questions
