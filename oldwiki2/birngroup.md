@@ -1,0 +1,14 @@
+#acl BirnGroup:admin,read,write,delete,revert
+ * JeanAugustinack
+ * BruceFischl
+ * DougGreve
+ * KoenVanLeemput
+ * JonathanPolimeni
+ * MartinReuter
+ * DavidSalat
+ * AllisonStevens
+ * AndrevdK
+ * AnastasiaYendiki
+ * LillaZollei 
+ * ImanAganj
+ * EmmaBoyd

@@ -1,0 +1,1 @@
+TkSurfer displays surface data and allows the user to navigate through that data and view it from different orientations. TkSurfer also displays other data types such as functional data and curvature as overlays onto this surface data.
